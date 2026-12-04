@@ -164,7 +164,14 @@
 	} );
 
 	$( '[data-preview="general.customise_style"]' ).on( 'change', function () {
-		$preview.find( '.hccb-actions .hccb-btn-customise' ).toggleClass( 'hccb-btn-link', 'link' === $( this ).val() );
+		var link = 'link' === $( this ).val();
+		var $btn = $preview.find( '.hccb-actions .hccb-btn-customise' ).toggleClass( 'hccb-btn-link', link );
+		// A link sits after the choices; a button joins them.
+		if ( link ) {
+			$btn.appendTo( $preview.find( '.hccb-actions' ) );
+		} else {
+			$btn.prependTo( $preview.find( '.hccb-choices' ) );
+		}
 	} );
 
 	$( '[data-preview="general.revisit_position"]' ).on( 'change', function () {

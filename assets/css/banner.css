@@ -58,6 +58,24 @@
 	margin-top: 16px;
 }
 
+/* The main choices: one grid row, every button the width of the widest. */
+.hccb-choices {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: 1fr;
+	gap: 8px;
+}
+
+.hccb-layout-box-left .hccb-choices,
+.hccb-layout-box-right .hccb-choices,
+.hccb-layout-popup .hccb-choices {
+	flex: 1 1 100%;
+}
+
+.hccb-actions .hccb-btn-link {
+	align-self: center;
+}
+
 /* Box layouts */
 .hccb-layout-box-left .hccb-banner,
 .hccb-layout-box-right .hccb-banner {
@@ -69,11 +87,6 @@
 
 .hccb-layout-box-left .hccb-banner { left: 24px; }
 .hccb-layout-box-right .hccb-banner { right: 24px; }
-
-.hccb-layout-box-left .hccb-actions .hccb-btn,
-.hccb-layout-box-right .hccb-actions .hccb-btn {
-	flex: 1 1 auto;
-}
 
 /* Bar layouts */
 .hccb-layout-bar-bottom .hccb-banner,
@@ -118,10 +131,6 @@
 	max-height: calc(100vh - 32px);
 	overflow-y: auto;
 	border-radius: var(--hccb-banner-radius, 6px);
-}
-
-.hccb-layout-popup .hccb-actions .hccb-btn {
-	flex: 1 1 auto;
 }
 
 /* ---------- Buttons ---------- */
@@ -333,14 +342,13 @@
 }
 
 .hccb-modal-footer {
-	display: flex;
-	flex-wrap: wrap;
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: 1fr;
 	gap: 8px;
 	padding: 16px 24px;
 	border-top: 1px solid var(--hccb-modal-border, #ebebeb);
 }
-
-.hccb-modal-footer .hccb-btn { flex: 1 1 auto; }
 
 /* Toggle switch */
 .hccb-switch {
@@ -458,6 +466,11 @@
 	.hccb-modal-footer {
 		flex-direction: column;
 		flex-wrap: nowrap;
+	}
+
+	.hccb-choices,
+	.hccb-modal-footer {
+		grid-auto-flow: row;
 	}
 
 	.hccb-layout-box-left .hccb-actions .hccb-btn-link,

@@ -3,7 +3,7 @@
  * Plugin Name:       HC WP Consent Banner
  * Plugin URI:        https://github.com/HandycatsDev/hc-wp-consent-banner
  * Description:       A lightweight, brandable cookie consent banner with a preference centre, script blocking, Google Consent Mode v2 and WP Consent API support.
- * Version:           1.1.0
+ * Version:           1.1.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Handy Cats
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'HCCB_VERSION', '1.1.0' );
+define( 'HCCB_VERSION', '1.1.1' );
 define( 'HCCB_FILE', __FILE__ );
 define( 'HCCB_DIR', plugin_dir_path( __FILE__ ) );
 define( 'HCCB_URL', plugin_dir_url( __FILE__ ) );

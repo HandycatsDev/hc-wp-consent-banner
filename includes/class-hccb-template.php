@@ -136,13 +136,26 @@ class HCCB_Template {
 			</div>
 			<div class="hccb-actions">
 				<?php
-				if ( ! empty( $g['show_customise'] ) || $preview ) {
-					echo self::button( 'customise', $content['customise'], 'link' === $g['customise_style'] ? 'customise hccb-btn-link' : 'customise', empty( $g['show_customise'] ) ); // phpcs:ignore WordPress.Security.EscapeOutput
+				$show_customise = ! empty( $g['show_customise'] ) || $preview;
+				$customise_link = 'link' === $g['customise_style'];
+				$customise      = $show_customise ? self::button( 'customise', $content['customise'], $customise_link ? 'customise hccb-btn-link' : 'customise', empty( $g['show_customise'] ) ) : '';
+				?>
+				<div class="hccb-choices">
+					<?php
+					// The main choices share one grid, so they are always the same width.
+					if ( ! $customise_link ) {
+						echo $customise; // phpcs:ignore WordPress.Security.EscapeOutput
+					}
+					if ( ! empty( $g['show_reject'] ) || $preview ) {
+						echo self::button( 'reject', $content['reject'], 'reject', empty( $g['show_reject'] ) ); // phpcs:ignore WordPress.Security.EscapeOutput
+					}
+					echo self::button( 'accept', $content['accept'], 'accept' ); // phpcs:ignore WordPress.Security.EscapeOutput
+					?>
+				</div>
+				<?php
+				if ( $customise_link ) {
+					echo $customise; // phpcs:ignore WordPress.Security.EscapeOutput
 				}
-				if ( ! empty( $g['show_reject'] ) || $preview ) {
-					echo self::button( 'reject', $content['reject'], 'reject', empty( $g['show_reject'] ) ); // phpcs:ignore WordPress.Security.EscapeOutput
-				}
-				echo self::button( 'accept', $content['accept'], 'accept' ); // phpcs:ignore WordPress.Security.EscapeOutput
 				?>
 			</div>
 		</div>
