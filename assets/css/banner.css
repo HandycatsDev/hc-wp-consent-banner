@@ -202,6 +202,11 @@
 
 /* ---------- Overlay and preference centre ---------- */
 
+/* The banner steps aside while the preference centre is open. */
+.hccb-modal-open .hccb-banner {
+	visibility: hidden;
+}
+
 .hccb-overlay {
 	position: fixed;
 	inset: 0;

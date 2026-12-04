@@ -3,3 +3,4 @@ node_modules/
 /build/
 *.zip
 .env
+.claude/settings.local.json

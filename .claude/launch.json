@@ -1,0 +1,18 @@
+{
+	"version": "0.0.1",
+	"configurations": [
+		{
+			"name": "wordpress-playground",
+			"runtimeExecutable": "npx",
+			"runtimeArgs": [
+				"-y",
+				"@wp-playground/cli@latest",
+				"server",
+				"--port=9400",
+				"--mount=.:/wordpress/wp-content/plugins/hc-wp-consent-banner",
+				"--blueprint=.claude/playground-blueprint.json"
+			],
+			"port": 9400
+		}
+	]
+}

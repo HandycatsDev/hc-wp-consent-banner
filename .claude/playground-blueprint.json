@@ -1,0 +1,8 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"landingPage": "/wp-admin/options-general.php?page=hccb",
+	"login": true,
+	"steps": [
+		{ "step": "activatePlugin", "pluginPath": "hc-wp-consent-banner/hc-wp-consent-banner.php" }
+	]
+}
