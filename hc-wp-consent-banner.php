@@ -3,7 +3,7 @@
  * Plugin Name:       HC WP Consent Banner
  * Plugin URI:        https://github.com/HandycatsDev/hc-wp-consent-banner
  * Description:       A lightweight, brandable cookie consent banner with a preference centre, script blocking, Google Consent Mode v2 and WP Consent API support.
- * Version:           1.1.1
+ * Version:           1.1.2
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Handy Cats
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'HCCB_VERSION', '1.1.1' );
+define( 'HCCB_VERSION', '1.1.2' );
 define( 'HCCB_FILE', __FILE__ );
 define( 'HCCB_DIR', plugin_dir_path( __FILE__ ) );
 define( 'HCCB_URL', plugin_dir_url( __FILE__ ) );
@@ -67,13 +67,18 @@ function hccb_maybe_upgrade() {
 	}
 	$settings = get_option( HCCB_OPTION );
 	if ( is_array( $settings ) && version_compare( $installed, '1.1.0', '<' ) && isset( $settings['content'] ) ) {
-		// 1.1.0: "Necessary Only" and "Manage Preferences" replace the old default labels.
-		if ( isset( $settings['content']['reject'] ) && 'Reject All' === $settings['content']['reject'] ) {
-			$settings['content']['reject'] = 'Necessary Only';
-		}
+		// 1.1.0: "Manage Preferences" replaces the old default label.
 		if ( isset( $settings['content']['customise'] ) && 'Customise' === $settings['content']['customise'] ) {
 			$settings['content']['customise'] = 'Manage Preferences';
 		}
+	}
+	if ( is_array( $settings ) && version_compare( $installed, '1.1.2', '<' ) && isset( $settings['content'] ) ) {
+		// 1.1.2: back to "Reject All" (1.1.0 and 1.1.1 used "Necessary Only").
+		if ( isset( $settings['content']['reject'] ) && 'Necessary Only' === $settings['content']['reject'] ) {
+			$settings['content']['reject'] = 'Reject All';
+		}
+	}
+	if ( is_array( $settings ) && version_compare( $installed, '1.1.2', '<' ) ) {
 		// Save directly, without running the form sanitiser.
 		remove_all_filters( 'sanitize_option_' . HCCB_OPTION );
 		update_option( HCCB_OPTION, $settings );

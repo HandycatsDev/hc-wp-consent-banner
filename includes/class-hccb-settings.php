@@ -55,7 +55,7 @@ class HCCB_Settings {
 				'accept_text'   => array( __( 'Text', 'hc-wp-consent-banner' ), '#ffffff' ),
 				'accept_border' => array( __( 'Border', 'hc-wp-consent-banner' ), '#1863dc' ),
 			),
-			__( 'Necessary only button', 'hc-wp-consent-banner' ) => array(
+			__( 'Reject button', 'hc-wp-consent-banner' )      => array(
 				'reject_bg'     => array( __( 'Background', 'hc-wp-consent-banner' ), '#ffffff' ),
 				'reject_text'   => array( __( 'Text', 'hc-wp-consent-banner' ), '#1863dc' ),
 				'reject_border' => array( __( 'Border', 'hc-wp-consent-banner' ), '#1863dc' ),
@@ -173,7 +173,7 @@ class HCCB_Settings {
 				'message'       => __( 'We use cookies to improve your browsing experience, show personalised content and analyse our traffic. By clicking "Accept All", you consent to our use of cookies.', 'hc-wp-consent-banner' ),
 				'read_more'     => __( 'Cookie Policy', 'hc-wp-consent-banner' ),
 				'accept'        => __( 'Accept All', 'hc-wp-consent-banner' ),
-				'reject'        => __( 'Necessary Only', 'hc-wp-consent-banner' ),
+				'reject'        => __( 'Reject All', 'hc-wp-consent-banner' ),
 				'customise'     => __( 'Manage Preferences', 'hc-wp-consent-banner' ),
 				'save'          => __( 'Save My Preferences', 'hc-wp-consent-banner' ),
 				'pref_title'    => __( 'Customise Consent Preferences', 'hc-wp-consent-banner' ),

@@ -221,7 +221,7 @@ class HCCB_Admin {
 								</td>
 							</tr>
 							<?php
-							self::checkbox( 'general', 'show_reject', __( 'Necessary only button', 'hc-wp-consent-banner' ), __( 'Show "Necessary Only" on the banner, which turns off everything except necessary cookies (recommended for UK and EU GDPR)', 'hc-wp-consent-banner' ), $s );
+							self::checkbox( 'general', 'show_reject', __( 'Reject button', 'hc-wp-consent-banner' ), __( 'Show "Reject All" on the banner, which turns off everything except necessary cookies (recommended for UK and EU GDPR)', 'hc-wp-consent-banner' ), $s );
 							self::checkbox( 'general', 'show_customise', __( 'Manage preferences', 'hc-wp-consent-banner' ), __( 'Show "Manage Preferences" on the banner', 'hc-wp-consent-banner' ), $s );
 							?>
 							<tr>
@@ -304,7 +304,7 @@ class HCCB_Admin {
 							self::textarea( 'content', 'message', __( 'Banner message', 'hc-wp-consent-banner' ), $s, __( 'Basic HTML allowed: links, bold, italics.', 'hc-wp-consent-banner' ) );
 							self::input( 'content', 'read_more', __( 'Policy link text', 'hc-wp-consent-banner' ), $s );
 							self::input( 'content', 'accept', __( 'Accept button', 'hc-wp-consent-banner' ), $s );
-							self::input( 'content', 'reject', __( 'Necessary only button', 'hc-wp-consent-banner' ), $s, 'text', __( 'Also used in the preference centre. Some sites use "Reject All".', 'hc-wp-consent-banner' ) );
+							self::input( 'content', 'reject', __( 'Reject button', 'hc-wp-consent-banner' ), $s, 'text', __( 'Used on the banner and in the preference centre. Turns off everything except necessary cookies.', 'hc-wp-consent-banner' ) );
 							self::input( 'content', 'customise', __( 'Manage preferences link', 'hc-wp-consent-banner' ), $s );
 							self::input( 'content', 'save', __( 'Save preferences button', 'hc-wp-consent-banner' ), $s );
 							self::input( 'content', 'pref_title', __( 'Preference centre title', 'hc-wp-consent-banner' ), $s );
