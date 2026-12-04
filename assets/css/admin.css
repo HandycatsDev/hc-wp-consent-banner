@@ -1,0 +1,114 @@
+/* HC WP Consent Banner – settings screen. */
+
+.hccb-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(320px, 520px);
+	gap: 32px;
+	align-items: start;
+	margin-top: 16px;
+}
+
+.hccb-layout.hccb-no-preview {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.hccb-preview-pane {
+	position: sticky;
+	top: 48px;
+}
+
+.hccb-preview-pane h2 {
+	margin-top: 0;
+}
+
+.hccb-preview-stage {
+	max-height: calc(100vh - 140px);
+	overflow: auto;
+	padding: 24px;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	background:
+		repeating-linear-gradient(45deg, #f6f7f7 0 12px, #f0f0f1 12px 24px);
+}
+
+.hccb-presets {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin: 16px 0 8px;
+	padding: 16px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+}
+
+.hccb-presets .description {
+	flex-basis: 100%;
+	margin: 4px 0 0;
+}
+
+.hccb-brand {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin-left: 16px;
+}
+
+.hccb-brand .wp-picker-container {
+	display: inline-block;
+}
+
+.hccb-brand-warning {
+	flex-basis: 100%;
+	margin: 4px 0 0;
+	color: #b32d2e;
+}
+
+.hccb-colour-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+	gap: 12px 16px;
+	margin-bottom: 8px;
+}
+
+.hccb-colour label {
+	display: block;
+	margin-bottom: 4px;
+	font-weight: 500;
+}
+
+.hccb-category-box {
+	margin: 16px 0;
+	padding: 4px 16px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+}
+
+.hccb-category-box h2 code {
+	font-size: 12px;
+	font-weight: 400;
+}
+
+.hccb-help li {
+	list-style: disc;
+	margin-left: 20px;
+}
+
+.hccb-tools {
+	max-width: 900px;
+	margin-top: 32px;
+	padding-top: 8px;
+	border-top: 1px solid #dcdcde;
+}
+
+@media (max-width: 1100px) {
+	.hccb-layout {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.hccb-preview-pane {
+		position: static;
+	}
+}

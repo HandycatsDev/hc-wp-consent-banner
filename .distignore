@@ -1,0 +1,9 @@
+.git
+.github
+.gitignore
+.distignore
+.DS_Store
+build
+node_modules
+tests
+CLAUDE.md

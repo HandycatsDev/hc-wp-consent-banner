@@ -1,0 +1,41 @@
+name: Release
+
+# Push a tag such as v1.2.0 to publish a release. Sites running the plugin
+# pick it up from GitHub Releases and update themselves.
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the version matches the tag
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          HEADER=$(grep -m1 -E '^\s*\*\s*Version:' hc-wp-consent-banner.php | awk '{print $NF}')
+          CONST=$(grep -m1 "define( 'HCCB_VERSION'" hc-wp-consent-banner.php | sed -E "s/.*'([0-9][^']*)'.*/\1/")
+          echo "Tag: $TAG, header: $HEADER, constant: $CONST"
+          if [ "$TAG" != "$HEADER" ] || [ "$TAG" != "$CONST" ]; then
+            echo "::error::Version in hc-wp-consent-banner.php ($HEADER / $CONST) does not match tag ($TAG)."
+            exit 1
+          fi
+
+      - name: Build the plugin zip
+        run: |
+          mkdir -p build/hc-wp-consent-banner
+          rsync -a --exclude-from=.distignore ./ build/hc-wp-consent-banner/
+          cd build && zip -rq hc-wp-consent-banner.zip hc-wp-consent-banner
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" build/hc-wp-consent-banner.zip \
+            --title "$GITHUB_REF_NAME" --generate-notes
