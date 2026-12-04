@@ -55,12 +55,12 @@ class HCCB_Settings {
 				'accept_text'   => array( __( 'Text', 'hc-wp-consent-banner' ), '#ffffff' ),
 				'accept_border' => array( __( 'Border', 'hc-wp-consent-banner' ), '#1863dc' ),
 			),
-			__( 'Reject button', 'hc-wp-consent-banner' )      => array(
+			__( 'Necessary only button', 'hc-wp-consent-banner' ) => array(
 				'reject_bg'     => array( __( 'Background', 'hc-wp-consent-banner' ), '#ffffff' ),
 				'reject_text'   => array( __( 'Text', 'hc-wp-consent-banner' ), '#1863dc' ),
 				'reject_border' => array( __( 'Border', 'hc-wp-consent-banner' ), '#1863dc' ),
 			),
-			__( 'Customise button', 'hc-wp-consent-banner' )   => array(
+			__( 'Manage preferences link or button', 'hc-wp-consent-banner' ) => array(
 				'customise_bg'     => array( __( 'Background', 'hc-wp-consent-banner' ), '#ffffff' ),
 				'customise_text'   => array( __( 'Text', 'hc-wp-consent-banner' ), '#1863dc' ),
 				'customise_border' => array( __( 'Border', 'hc-wp-consent-banner' ), '#1863dc' ),
@@ -152,6 +152,7 @@ class HCCB_Settings {
 				'reload_on_consent' => 0,
 				'show_reject'       => 1,
 				'show_customise'    => 1,
+				'customise_style'   => 'link',
 				'show_close'        => 0,
 				'revisit_enabled'   => 1,
 				'revisit_position'  => 'left',
@@ -172,8 +173,8 @@ class HCCB_Settings {
 				'message'       => __( 'We use cookies to improve your browsing experience, show personalised content and analyse our traffic. By clicking "Accept All", you consent to our use of cookies.', 'hc-wp-consent-banner' ),
 				'read_more'     => __( 'Cookie Policy', 'hc-wp-consent-banner' ),
 				'accept'        => __( 'Accept All', 'hc-wp-consent-banner' ),
-				'reject'        => __( 'Reject All', 'hc-wp-consent-banner' ),
-				'customise'     => __( 'Customise', 'hc-wp-consent-banner' ),
+				'reject'        => __( 'Necessary Only', 'hc-wp-consent-banner' ),
+				'customise'     => __( 'Manage Preferences', 'hc-wp-consent-banner' ),
 				'save'          => __( 'Save My Preferences', 'hc-wp-consent-banner' ),
 				'pref_title'    => __( 'Customise Consent Preferences', 'hc-wp-consent-banner' ),
 				'pref_intro'    => __( 'We use cookies to help you navigate efficiently and perform certain functions. You will find detailed information about all cookies under each consent category below. Necessary cookies are always on because the site needs them to work.', 'hc-wp-consent-banner' ),
@@ -349,6 +350,7 @@ class HCCB_Settings {
 		$out['general']['reload_on_consent']  = empty( $g['reload_on_consent'] ) ? 0 : 1;
 		$out['general']['show_reject']        = empty( $g['show_reject'] ) ? 0 : 1;
 		$out['general']['show_customise']     = empty( $g['show_customise'] ) ? 0 : 1;
+		$out['general']['customise_style']    = ( isset( $g['customise_style'] ) && 'button' === $g['customise_style'] ) ? 'button' : 'link';
 		$out['general']['show_close']         = empty( $g['show_close'] ) ? 0 : 1;
 		$out['general']['revisit_enabled']    = empty( $g['revisit_enabled'] ) ? 0 : 1;
 		$out['general']['revisit_position']   = ( isset( $g['revisit_position'] ) && 'right' === $g['revisit_position'] ) ? 'right' : 'left';

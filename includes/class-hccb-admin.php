@@ -221,8 +221,19 @@ class HCCB_Admin {
 								</td>
 							</tr>
 							<?php
-							self::checkbox( 'general', 'show_reject', __( 'Reject button', 'hc-wp-consent-banner' ), __( 'Show "Reject All" on the banner (recommended for UK and EU GDPR)', 'hc-wp-consent-banner' ), $s );
-							self::checkbox( 'general', 'show_customise', __( 'Customise button', 'hc-wp-consent-banner' ), __( 'Show "Customise" on the banner', 'hc-wp-consent-banner' ), $s );
+							self::checkbox( 'general', 'show_reject', __( 'Necessary only button', 'hc-wp-consent-banner' ), __( 'Show "Necessary Only" on the banner, which turns off everything except necessary cookies (recommended for UK and EU GDPR)', 'hc-wp-consent-banner' ), $s );
+							self::checkbox( 'general', 'show_customise', __( 'Manage preferences', 'hc-wp-consent-banner' ), __( 'Show "Manage Preferences" on the banner', 'hc-wp-consent-banner' ), $s );
+							?>
+							<tr>
+								<th scope="row"><label for="hccb-general-customise_style"><?php esc_html_e( 'Manage preferences style', 'hc-wp-consent-banner' ); ?></label></th>
+								<td>
+									<select id="hccb-general-customise_style" name="<?php echo esc_attr( self::name( 'general', 'customise_style' ) ); ?>" data-preview="general.customise_style">
+										<option value="link" <?php selected( $s['general']['customise_style'], 'link' ); ?>><?php esc_html_e( 'Small text link', 'hc-wp-consent-banner' ); ?></option>
+										<option value="button" <?php selected( $s['general']['customise_style'], 'button' ); ?>><?php esc_html_e( 'Full button', 'hc-wp-consent-banner' ); ?></option>
+									</select>
+								</td>
+							</tr>
+							<?php
 							self::checkbox( 'general', 'show_close', __( 'Close button', 'hc-wp-consent-banner' ), __( 'Show a close (X) button. Closing counts as rejecting.', 'hc-wp-consent-banner' ), $s );
 							self::input( 'general', 'policy_url', __( 'Cookie policy URL', 'hc-wp-consent-banner' ), $s, 'url', __( 'Adds a link after the banner message. Leave empty to hide it.', 'hc-wp-consent-banner' ) );
 							self::input( 'general', 'consent_expiry', __( 'Remember consent for (days)', 'hc-wp-consent-banner' ), $s, 'number', __( 'The banner shows again after this many days. 180 is common.', 'hc-wp-consent-banner' ), array( 'min' => 1, 'max' => 3650 ) );
@@ -293,8 +304,8 @@ class HCCB_Admin {
 							self::textarea( 'content', 'message', __( 'Banner message', 'hc-wp-consent-banner' ), $s, __( 'Basic HTML allowed: links, bold, italics.', 'hc-wp-consent-banner' ) );
 							self::input( 'content', 'read_more', __( 'Policy link text', 'hc-wp-consent-banner' ), $s );
 							self::input( 'content', 'accept', __( 'Accept button', 'hc-wp-consent-banner' ), $s );
-							self::input( 'content', 'reject', __( 'Reject button', 'hc-wp-consent-banner' ), $s );
-							self::input( 'content', 'customise', __( 'Customise button', 'hc-wp-consent-banner' ), $s );
+							self::input( 'content', 'reject', __( 'Necessary only button', 'hc-wp-consent-banner' ), $s, 'text', __( 'Also used in the preference centre. Some sites use "Reject All".', 'hc-wp-consent-banner' ) );
+							self::input( 'content', 'customise', __( 'Manage preferences link', 'hc-wp-consent-banner' ), $s );
 							self::input( 'content', 'save', __( 'Save preferences button', 'hc-wp-consent-banner' ), $s );
 							self::input( 'content', 'pref_title', __( 'Preference centre title', 'hc-wp-consent-banner' ), $s );
 							self::textarea( 'content', 'pref_intro', __( 'Preference centre introduction', 'hc-wp-consent-banner' ), $s );

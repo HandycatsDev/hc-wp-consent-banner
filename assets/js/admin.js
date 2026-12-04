@@ -163,6 +163,10 @@
 		$preview[ 0 ].className = $preview[ 0 ].className.replace( /hccb-layout-\S+/, 'hccb-layout-' + $( this ).val() );
 	} );
 
+	$( '[data-preview="general.customise_style"]' ).on( 'change', function () {
+		$preview.find( '.hccb-actions .hccb-btn-customise' ).toggleClass( 'hccb-btn-link', 'link' === $( this ).val() );
+	} );
+
 	$( '[data-preview="general.revisit_position"]' ).on( 'change', function () {
 		$preview.find( '.hccb-revisit' ).removeClass( 'hccb-revisit-left hccb-revisit-right' ).addClass( 'hccb-revisit-' + $( this ).val() );
 	} );

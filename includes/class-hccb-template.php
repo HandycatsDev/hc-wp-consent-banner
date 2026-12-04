@@ -137,7 +137,7 @@ class HCCB_Template {
 			<div class="hccb-actions">
 				<?php
 				if ( ! empty( $g['show_customise'] ) || $preview ) {
-					echo self::button( 'customise', $content['customise'], 'customise', empty( $g['show_customise'] ) ); // phpcs:ignore WordPress.Security.EscapeOutput
+					echo self::button( 'customise', $content['customise'], 'link' === $g['customise_style'] ? 'customise hccb-btn-link' : 'customise', empty( $g['show_customise'] ) ); // phpcs:ignore WordPress.Security.EscapeOutput
 				}
 				if ( ! empty( $g['show_reject'] ) || $preview ) {
 					echo self::button( 'reject', $content['reject'], 'reject', empty( $g['show_reject'] ) ); // phpcs:ignore WordPress.Security.EscapeOutput

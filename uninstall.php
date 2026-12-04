@@ -10,4 +10,5 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 }
 
 delete_option( 'hccb_settings' );
+delete_option( 'hccb_version' );
 delete_site_transient( 'hccb_github_release' );

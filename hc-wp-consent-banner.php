@@ -3,7 +3,7 @@
  * Plugin Name:       HC WP Consent Banner
  * Plugin URI:        https://github.com/HandycatsDev/hc-wp-consent-banner
  * Description:       A lightweight, brandable cookie consent banner with a preference centre, script blocking, Google Consent Mode v2 and WP Consent API support.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Handy Cats
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'HCCB_VERSION', '1.0.0' );
+define( 'HCCB_VERSION', '1.1.0' );
 define( 'HCCB_FILE', __FILE__ );
 define( 'HCCB_DIR', plugin_dir_path( __FILE__ ) );
 define( 'HCCB_URL', plugin_dir_url( __FILE__ ) );
@@ -41,6 +41,7 @@ require_once HCCB_DIR . 'includes/class-hccb-admin.php';
  */
 function hccb_init() {
 	load_plugin_textdomain( 'hc-wp-consent-banner', false, dirname( HCCB_BASENAME ) . '/languages' );
+	hccb_maybe_upgrade();
 
 	HCCB_Updater::init();
 	HCCB_Integrations::init();
@@ -57,11 +58,37 @@ function hccb_init() {
 add_action( 'init', 'hccb_init', 0 );
 
 /**
+ * One-time changes when a site updates to a new version.
+ */
+function hccb_maybe_upgrade() {
+	$installed = get_option( 'hccb_version', '1.0.0' );
+	if ( version_compare( $installed, HCCB_VERSION, '>=' ) ) {
+		return;
+	}
+	$settings = get_option( HCCB_OPTION );
+	if ( is_array( $settings ) && version_compare( $installed, '1.1.0', '<' ) && isset( $settings['content'] ) ) {
+		// 1.1.0: "Necessary Only" and "Manage Preferences" replace the old default labels.
+		if ( isset( $settings['content']['reject'] ) && 'Reject All' === $settings['content']['reject'] ) {
+			$settings['content']['reject'] = 'Necessary Only';
+		}
+		if ( isset( $settings['content']['customise'] ) && 'Customise' === $settings['content']['customise'] ) {
+			$settings['content']['customise'] = 'Manage Preferences';
+		}
+		// Save directly, without running the form sanitiser.
+		remove_all_filters( 'sanitize_option_' . HCCB_OPTION );
+		update_option( HCCB_OPTION, $settings );
+		HCCB_Settings::flush();
+	}
+	update_option( 'hccb_version', HCCB_VERSION );
+}
+
+/**
  * Store the defaults on first activation so the banner works straight away.
  */
 function hccb_activate() {
 	if ( false === get_option( HCCB_OPTION ) ) {
 		add_option( HCCB_OPTION, HCCB_Settings::defaults() );
+		update_option( 'hccb_version', HCCB_VERSION );
 	}
 }
 register_activation_hook( __FILE__, 'hccb_activate' );
